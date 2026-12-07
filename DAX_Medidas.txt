@@ -1,0 +1,60 @@
+// ============================================================
+// DAX - MEDIDAS E TABELA CALENDÁRIO
+// No Power BI: Modelagem > Nova Medida (cole uma por vez)
+// ============================================================
+
+// ---------- TABELA CALENDÁRIO (Modelagem > Nova Tabela) ----------
+dim_calendario =
+ADDCOLUMNS(
+    CALENDAR(DATE(2003,1,1), DATE(2024,12,31)),
+    "Ano", YEAR([Date]),
+    "Mes", MONTH([Date]),
+    "NomeMes", FORMAT([Date], "mmm"),
+    "AnoMes", FORMAT([Date], "yyyy-mm"),
+    "Trimestre", "T" & QUARTER([Date]),
+    "DiaSemana", FORMAT([Date], "dddd")
+)
+
+// ---------- KPIs ----------
+Total Partidas = DISTINCTCOUNT(fato_time[ID])
+
+Total Gols = SUM(fato_time[GolsPro])
+
+Média Gols por Partida = DIVIDE([Total Gols], [Total Partidas], 0)
+
+Vitórias = CALCULATE(COUNTROWS(fato_time), fato_time[ResultadoEquipe] = "Vitória")
+
+Empates = CALCULATE(COUNTROWS(fato_time), fato_time[ResultadoEquipe] = "Empate")
+
+Derrotas = CALCULATE(COUNTROWS(fato_time), fato_time[ResultadoEquipe] = "Derrota")
+
+% Vitórias = DIVIDE([Vitórias], COUNTROWS(fato_time), 0)
+
+// ---------- DESEMPENHO ----------
+Pontos = SUM(fato_time[Pontos])
+
+Aproveitamento % = DIVIDE([Pontos], COUNTROWS(fato_time) * 3, 0)
+
+Gols Pró = SUM(fato_time[GolsPro])
+
+Gols Contra = SUM(fato_time[GolsContra])
+
+Saldo de Gols = [Gols Pró] - [Gols Contra]
+
+Média Gols Marcados/Jogo = DIVIDE([Gols Pró], COUNTROWS(fato_time), 0)
+
+Média Gols Sofridos/Jogo = DIVIDE([Gols Contra], COUNTROWS(fato_time), 0)
+
+// ---------- CASA x FORA ----------
+Aproveitamento Casa % =
+CALCULATE([Aproveitamento %], fato_time[Mando] = "Casa")
+
+Aproveitamento Fora % =
+CALCULATE([Aproveitamento %], fato_time[Mando] = "Fora")
+
+Gap Casa-Fora (p.p.) =
+([Aproveitamento Casa %] - [Aproveitamento Fora %]) * 100
+
+// ---------- RANKING ----------
+Ranking Aproveitamento =
+RANKX(ALL(dim_times[Time]), [Aproveitamento %], , DESC, Dense)

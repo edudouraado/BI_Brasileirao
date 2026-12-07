@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BI_Brasileirao2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "60a0a2a0-c99a-45bd-b1a4-48e22adb4164"
+  }
+}

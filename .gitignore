@@ -1,0 +1,13 @@
+# Sistema
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Power BI — cache e configurações locais
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Saídas temporárias
+*.tmp
+~$*

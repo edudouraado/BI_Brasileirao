@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BI_Brasileirao"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0c910a78-919e-4e3b-a493-0da70be0faba"
+  }
+}

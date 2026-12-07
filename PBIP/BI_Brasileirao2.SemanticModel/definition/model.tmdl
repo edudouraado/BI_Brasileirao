@@ -1,0 +1,19 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["fato_time","dim_times"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fato_time
+ref table dim_times
+ref table DateTableTemplate_5ec5e104-0353-4c77-bfc8-626ea743d477
+ref table LocalDateTable_0768fa97-7270-4dc2-a567-e61b2d3fb865
+

@@ -1,0 +1,39 @@
+table dim_times
+	lineageTag: 5175cabf-914f-4c85-872f-42193a9621e6
+
+	column IdTime
+		dataType: int64
+		formatString: 0
+		lineageTag: d3f2a258-c582-40c8-a084-1f1cc31b3b7c
+		summarizeBy: none
+		sourceColumn: IdTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time
+		dataType: string
+		isKey
+		lineageTag: 1450dedf-4fae-404f-b62e-d71242cc25f1
+		summarizeBy: none
+		sourceColumn: Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 26931574-3d11-4dd2-ac2e-babba51486ae
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_times = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\\Users\\Gestor Estoque\\BI_Brasileirao\\dados\\dim_times.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho,{{"IdTime", Int64.Type}, {"Time", type text}, {"Estado", type text}})
+				in
+				    Tipos
+

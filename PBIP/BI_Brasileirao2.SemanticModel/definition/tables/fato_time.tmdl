@@ -1,0 +1,212 @@
+table fato_time
+	lineageTag: 3e2e7d8c-f52e-4def-b066-a11503979365
+
+	measure 'Total Partidas' = DISTINCTCOUNT(fato_time[ID])
+		formatString: #,##0
+		lineageTag: 64125dd0-91e2-4620-b8c3-57a2599f7c9b
+
+	measure 'Total Gols' = SUM(fato_time[GolsPro])
+		formatString: #,##0
+		lineageTag: 3501ef72-cb91-4930-9f64-1d3de2e0c41e
+
+	measure 'Média Gols por Partida' = DIVIDE([Total Gols], [Total Partidas], 0)
+		formatString: 0.00
+		lineageTag: 6a484da1-ffd3-4523-a907-ef899f746f10
+
+	measure Vitórias = CALCULATE(COUNTROWS(fato_time), fato_time[ResultadoEquipe] = "Vitória")
+		formatString: #,##0
+		lineageTag: 59339a6b-ceb2-422c-9325-3b5c852950b6
+
+	measure Empates = CALCULATE(COUNTROWS(fato_time), fato_time[ResultadoEquipe] = "Empate")
+		formatString: #,##0
+		lineageTag: 2bda7dc1-1615-4f5e-8c1f-91f5e4b274ef
+
+	measure Derrotas = CALCULATE(COUNTROWS(fato_time), fato_time[ResultadoEquipe] = "Derrota")
+		formatString: #,##0
+		lineageTag: 8984ad5b-e820-4d4e-b50c-7a0779fbcbdc
+
+	measure '% Vitórias' = DIVIDE([Vitórias], COUNTROWS(fato_time), 0)
+		formatString: 0.0%
+		lineageTag: 047c7154-8d68-49a8-8058-c62bcacd2f34
+
+	measure Pontos = SUM(fato_time[PontosObtidos])
+		formatString: #,##0
+		lineageTag: cc19ef68-a72b-4412-a3ba-48df5aabe752
+
+	measure 'Aproveitamento %' = DIVIDE([Pontos], COUNTROWS(fato_time) * 3, 0)
+		formatString: 0.0%
+		lineageTag: b2ca390c-55ce-46cf-b7f6-485a7bf570d2
+
+	measure 'Gols Pró' = SUM(fato_time[GolsPro])
+		formatString: #,##0
+		lineageTag: a81f4196-265a-4267-8e81-2505aa3c1719
+
+	measure 'Gols Contra' = SUM(fato_time[GolsContra])
+		formatString: #,##0
+		lineageTag: 3c2658fa-45df-47ce-91a8-65ea0b86b4ff
+
+	measure 'Saldo de Gols' = [Gols Pró] - [Gols Contra]
+		formatString: +#,##0;-#,##0;0
+		lineageTag: 6af4c9c9-2f09-4397-889e-8e4c11fc067f
+
+	measure 'Média Gols Marcados/Jogo' = DIVIDE([Gols Pró], COUNTROWS(fato_time), 0)
+		formatString: 0.00
+		lineageTag: 3fda81e0-7854-4f9b-b883-586d4d6d7f46
+
+	measure 'Média Gols Sofridos/Jogo' = DIVIDE([Gols Contra], COUNTROWS(fato_time), 0)
+		formatString: 0.00
+		lineageTag: 1a02dc0f-b0d5-4931-acae-30534f2d4f41
+
+	measure 'Aproveitamento Casa %' = CALCULATE([Aproveitamento %], fato_time[Mando] = "Casa")
+		formatString: 0.0%
+		lineageTag: e6ffd446-2cb9-46ed-9f04-a5dbbec2cc7f
+
+	measure 'Aproveitamento Fora %' = CALCULATE([Aproveitamento %], fato_time[Mando] = "Fora")
+		formatString: 0.0%
+		lineageTag: 185cdcd4-6269-4459-b4cb-5b792cf0bd0e
+
+	measure 'Gap Casa-Fora (p.p.)' = ([Aproveitamento Casa %] - [Aproveitamento Fora %]) * 100
+		formatString: 0.0
+		lineageTag: f227a9e3-766d-4336-9f8c-03b50e78666b
+
+	measure 'Qtde Registros' = COUNTROWS(fato_time)
+		formatString: #,##0
+		lineageTag: 528e2683-b76a-4384-89e4-912b31767292
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 099aff24-8e5c-4758-8a08-be1d8153fefb
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: dec7ab64-ab54-479e-a242-50bcf5bb2689
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: 51a4618f-331e-4956-adfb-5ca41a825ce0
+			defaultHierarchy: LocalDateTable_0768fa97-7270-4dc2-a567-e61b2d3fb865.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Rodada
+		dataType: int64
+		formatString: 0
+		lineageTag: 7634e66f-ae4e-4073-a04a-d0716aa7ff4c
+		summarizeBy: sum
+		sourceColumn: Rodada
+
+		annotation SummarizationSetBy = Automatic
+
+	column Temporada
+		dataType: int64
+		formatString: 0
+		lineageTag: c3b437ad-fb45-4a5a-9644-5368892d5003
+		summarizeBy: sum
+		sourceColumn: Temporada
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time
+		dataType: string
+		lineageTag: 9e5d6490-c115-4ddc-a59c-d036ad344203
+		summarizeBy: none
+		sourceColumn: Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adversario
+		dataType: string
+		lineageTag: 4b56f07a-1ba0-4db1-8b58-b23b217366b2
+		summarizeBy: none
+		sourceColumn: Adversario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mando
+		dataType: string
+		lineageTag: 318d439c-087e-4b24-9d7b-049a7d05b666
+		summarizeBy: none
+		sourceColumn: Mando
+
+		annotation SummarizationSetBy = Automatic
+
+	column GolsPro
+		dataType: int64
+		formatString: 0
+		lineageTag: 554fcf05-4745-4d11-af39-6facfa69199c
+		summarizeBy: sum
+		sourceColumn: GolsPro
+
+		annotation SummarizationSetBy = Automatic
+
+	column GolsContra
+		dataType: int64
+		formatString: 0
+		lineageTag: b8e44440-2859-4043-b33b-39c5881e12bc
+		summarizeBy: sum
+		sourceColumn: GolsContra
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalGols
+		dataType: int64
+		formatString: 0
+		lineageTag: febcae60-cbeb-4f42-a46f-c66ec10f8ff3
+		summarizeBy: sum
+		sourceColumn: TotalGols
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResultadoEquipe
+		dataType: string
+		lineageTag: 9123500b-b2af-499e-88f8-2d4b7f4bd0e9
+		summarizeBy: none
+		sourceColumn: ResultadoEquipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column PontosObtidos
+		dataType: int64
+		formatString: 0
+		lineageTag: 87c4141d-536a-4f2b-ae0e-c27f8509acb2
+		summarizeBy: sum
+		sourceColumn: Pontos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arena
+		dataType: string
+		lineageTag: afaa70f7-ea7b-46d0-b0d0-309eb38a7bb5
+		summarizeBy: none
+		sourceColumn: Arena
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: afbccab3-c6f5-4824-8408-cb2ac59b9ea9
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_time = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\\Users\\Gestor Estoque\\BI_Brasileirao\\dados\\fato_time.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho,{{"ID", Int64.Type}, {"Data", type date}, {"Rodada", Int64.Type}, {"Temporada", Int64.Type}, {"Time", type text}, {"Adversario", type text}, {"Mando", type text}, {"GolsPro", Int64.Type}, {"GolsContra", Int64.Type}, {"TotalGols", Int64.Type}, {"ResultadoEquipe", type text}, {"Pontos", Int64.Type}, {"Arena", type text}, {"Estado", type text}})
+				in
+				    Tipos
+

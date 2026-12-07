@@ -1,0 +1,9 @@
+relationship 9e44be05481f4bd69ad5e4b278a74d01
+	fromColumn: fato_time.Time
+	toColumn: dim_times.Time
+
+relationship 51a4618f-331e-4956-adfb-5ca41a825ce0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fato_time.Data
+	toColumn: LocalDateTable_0768fa97-7270-4dc2-a567-e61b2d3fb865.Date
+

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Relat&oacute;rio T&eacute;cnico &mdash; Brasileir&atilde;o S&eacute;rie A</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 16mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; color:#1F2937;
+       font-size:10.5pt; line-height:1.55; margin:0; }
+.capa { border-bottom:3px solid #E8B04B; padding-bottom:18px; margin-bottom:22px; }
+.kicker { color:#12805C; font-size:9pt; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+h1 { color:#0B3D2E; font-size:22pt; margin:8px 0 4px; line-height:1.15; }
+.capa .sub { color:#5A6069; font-size:11pt; margin:0 0 14px; }
+.meta { font-size:9.5pt; color:#374151; }
+.meta b { color:#0B3D2E; }
+h2 { color:#0B3D2E; font-size:14pt; margin:26px 0 8px; padding:6px 10px;
+     background:#F4F7F5; border-left:4px solid #12805C; page-break-after:avoid; }
+h3 { color:#12805C; font-size:11.5pt; margin:16px 0 6px; page-break-after:avoid; }
+p { margin:6px 0; text-align:justify; }
+ul, ol { margin:6px 0 8px 0; padding-left:20px; }
+li { margin:3px 0; }
+strong { color:#0B3D2E; }
+table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:9pt; page-break-inside:avoid; }
+th { background:#0B3D2E; color:#fff; text-align:left; padding:6px 7px; font-weight:600; }
+td { border-bottom:1px solid #E2E8E5; padding:5px 7px; vertical-align:top; }
+tr:nth-child(even) td { background:#F7FAF8; }
+blockquote { margin:12px 0; padding:10px 14px; background:#F4F7F5;
+             border-left:4px solid #E8B04B; color:#374151; font-style:italic; }
+code { background:#EEF2F0; padding:1px 4px; border-radius:3px; font-family:Consolas,monospace; font-size:9pt; }
+hr { border:none; border-top:1px solid #E2E8E5; margin:18px 0; }
+.rodape { margin-top:26px; padding-top:10px; border-top:1px solid #E2E8E5;
+          color:#9AA1AA; font-size:8.5pt; text-align:center; }
+</style></head>
+<body>
+
+<div class="capa">
+  <div class="kicker">Trabalho final &middot; Business Intelligence</div>
+  <h1>Desempenho dos Times<br>Brasileir&atilde;o S&eacute;rie A</h1>
+  <p class="sub">Relat&oacute;rio t&eacute;cnico &middot; Painel de BI interativo (2003&ndash;2024) &middot; dados p&uacute;blicos</p>
+  <div class="meta">
+    <b>Disciplina:</b> Business Intelligence &nbsp;&middot;&nbsp;
+    <b>Professor:</b> Alan Carlos<br>
+    <b>Equipe:</b> ______________________________________________ &nbsp;&middot;&nbsp;
+    <b>Data:</b> ____ / ____ / 2026
+  </div>
+</div>
+
+<h2>Desempenho dos Times do Campeonato Brasileiro Série A (2003–2024)</h2>
+<hr />
+<h3>CAPA</h3>
+<ul>
+<li><strong>Curso:</strong> [preencher]</li>
+<li><strong>Disciplina:</strong> [preencher]</li>
+<li><strong>Professor:</strong> Alan Carlos</li>
+<li><strong>Equipe:</strong> [nome 1] · [nome 2] · [nome 3] · [nome 4] · [nome 5]</li>
+<li><strong>Data:</strong> [preencher]</li>
+<li><strong>Frase de Einstein:</strong> <em>"A mente que se abre a uma nova ideia jamais voltará ao seu tamanho original."</em></li>
+</ul>
+<blockquote>
+<p><strong>Agradecimento especial:</strong> registramos nosso reconhecimento ao professor <strong>Alan Carlos</strong>, pela condução clara e inspiradora da disciplina, pelo domínio do conteúdo de BI e pela forma acessível com que transformou conceitos complexos de modelagem, pré-processamento e análise descritiva em prática aplicada. As aulas foram decisivas para a qualidade deste trabalho. É um privilégio aprender com um professor tão dedicado, didático e comprometido com o aprendizado dos alunos.</p>
+</blockquote>
+<hr />
+<h3>1. DEFINIÇÃO DO PROBLEMA</h3>
+<p>O Campeonato Brasileiro Série A reúne 20 clubes ao longo de 38 rodadas, gerando milhares de partidas e uma enorme quantidade de dados dispersos. A <strong>dor de negócio</strong> é a ausência de uma visão consolidada e interativa sobre o desempenho dos clubes: gestores, comissões técnicas, patrocinadores e torcedores não conseguem responder rapidamente perguntas como:</p>
+<ul>
+<li>Qual clube realmente tem o melhor aproveitamento e em qual contexto (casa ou fora)?</li>
+<li>O campeonato está ficando mais ofensivo ou mais defensivo ao longo dos anos?</li>
+<li>Quais clubes dependem demais do fator casa e sofrem como visitantes?</li>
+<li>Em que período da temporada há mais gols ou mais empates?</li>
+</ul>
+<p>O dashboard deve apoiar as seguintes <strong>decisões</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Gráfico / Indicador</th>
+<th>Informação produzida</th>
+<th>Decisão apoiada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KPI de aproveitamento e % vitórias</td>
+<td>Desempenho consolidado do recorte</td>
+<td>Definir metas de pontuação e avaliar campanha</td>
+</tr>
+<tr>
+<td>Barras de aproveitamento por time</td>
+<td>Ranking comparativo entre clubes</td>
+<td>Priorizar investimento/patrocínio em clubes consistentes</td>
+</tr>
+<tr>
+<td>Linha de média de gols por temporada</td>
+<td>Tendência ofensiva do campeonato</td>
+<td>Planejar campanhas e expectativa de público</td>
+</tr>
+<tr>
+<td>Donut de resultados</td>
+<td>Proporção de vitórias, empates e derrotas</td>
+<td>Dimensionar risco de empate em campanhas de marketing</td>
+</tr>
+<tr>
+<td>Gap Casa × Fora</td>
+<td>Diferença de rendimento por mando</td>
+<td>Ajustar esquema tático e preparação para jogos fora</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>2. METADADOS E ESTRUTURA</h3>
+<p><strong>Fonte:</strong> base pública de partidas do Campeonato Brasileiro Série A, disponibilizada em repositório aberto no GitHub (dataset <code>campeonato-brasileiro-full.csv</code>), com 8.785 partidas de 2003 a 2024.</p>
+<p><strong>Tabela bruta (16 colunas):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Significado</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>Identificador único da partida</td>
+<td>Inteiro</td>
+</tr>
+<tr>
+<td>rodata</td>
+<td>Número da rodada</td>
+<td>Inteiro</td>
+</tr>
+<tr>
+<td>data</td>
+<td>Data da partida (dd/mm/aaaa)</td>
+<td>Data</td>
+</tr>
+<tr>
+<td>hora</td>
+<td>Horário de início</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>mandante</td>
+<td>Clube que joga em casa</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>visitante</td>
+<td>Clube visitante</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>formacao_mandante</td>
+<td>Formação tática do mandante</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>formacao_visitante</td>
+<td>Formação tática do visitante</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>tecnico_mandante</td>
+<td>Técnico do mandante</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>tecnico_visitante</td>
+<td>Técnico do visitante</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>vencedor</td>
+<td>Vencedor da partida ("-" em empates)</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>arena</td>
+<td>Estádio da partida</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>mandante_Placar</td>
+<td>Gols do mandante</td>
+<td>Inteiro</td>
+</tr>
+<tr>
+<td>visitante_Placar</td>
+<td>Gols do visitante</td>
+<td>Inteiro</td>
+</tr>
+<tr>
+<td>mandante_Estado</td>
+<td>UF do clube mandante</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>visitante_Estado</td>
+<td>UF do clube visitante</td>
+<td>Texto</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Modelo estrela construído no Power BI:</strong></p>
+<ul>
+<li><strong><code>fato_time</code></strong> (grão: clube × partida): <code>ID</code>, <code>Data</code>, <code>Rodada</code>, <code>Temporada</code>, <code>Time</code>, <code>Adversario</code>, <code>Mando</code> (Casa/Fora), <code>GolsPro</code>, <code>GolsContra</code>, <code>TotalGols</code>, <code>ResultadoEquipe</code> (Vitória/Empate/Derrota), <code>Pontos</code>, <code>Arena</code>, <code>Estado</code>.</li>
+<li><strong><code>dim_times</code></strong>: <code>Time</code>, <code>Estado</code> (45 clubes).</li>
+<li><strong><code>dim_calendario</code></strong>: <code>Date</code>, <code>Ano</code>, <code>Mes</code>, <code>NomeMes</code>, <code>AnoMes</code>, <code>Trimestre</code>, <code>DiaSemana</code>.</li>
+</ul>
+<p>Cada partida gera <strong>duas linhas</strong> na tabela fato (uma por clube), o que permite filtrar qualquer clube como protagonista da análise sem relacionamentos duplicados.</p>
+<hr />
+<h3>3. PROCESSO DE PRÉ-PROCESSAMENTO</h3>
+<h4>3.1 Limpeza</h4>
+<ul>
+<li><strong>Registros brutos:</strong> 8.785 linhas. <strong>Após limpeza:</strong> 8.785 linhas (nenhuma partida inválida removida).</li>
+<li><strong>Duplicatas:</strong> 0 registros duplicados (verificado com <code>Table.Distinct</code>).</li>
+<li><strong>Valores nulos:</strong> as colunas <code>formacao_mandante</code>, <code>formacao_visitante</code> (4.975 nulos) e <code>tecnico_mandante</code>, <code>tecnico_visitante</code> (4.610 nulos) não são usadas nos visuais principais; nas colunas essenciais (<code>mandante</code>, <code>visitante</code>, placares e <code>data</code>) <strong>não havia nulos</strong>.</li>
+<li><strong>Padronização de nomes:</strong> remoção de espaços, tratamento de acentos e unificação de grafias (ex.: <code>Grêmio</code> → <code>Gremio</code>, <code>São Paulo</code> → <code>Sao Paulo</code>, <code>Athletico-PR</code>/<code>Atletico-PR</code>).</li>
+<li><strong>Arenas:</strong> valores vazios substituídos por "Não informado".</li>
+</ul>
+<h4>3.2 Transformação</h4>
+<ul>
+<li><strong>Datas:</strong> convertidas de <code>dd/mm/aaaa</code> (texto) para tipo <strong>Data</strong>; criação de <code>Temporada</code> (ano da partida).</li>
+<li><strong>Placares:</strong> convertidos para inteiro; <code>TotalGols</code> = gols mandante + gols visitante.</li>
+<li><strong>Resultado:</strong> criação de <code>ResultadoEquipe</code> na perspectiva de cada clube (Vitória/Empate/Derrota) e de <code>Pontos</code> (3/1/0).</li>
+<li><strong>Unpivot (modelagem):</strong> a tabela de partidas foi transformada em duas visões (casa e fora) e empilhada, gerando o grão "clube × partida".</li>
+<li><strong>Calendário:</strong> tabela <code>dim_calendario</code> criada em DAX, com ano, mês, trimestre e dia da semana.</li>
+</ul>
+<h4>3.3 Redução</h4>
+<ul>
+<li>Filtro de relevância: apenas <strong>Série A</strong> (o arquivo já contém apenas a primeira divisão).</li>
+<li>Recorte temporal: <strong>2003 a 2024</strong> (toda a base disponível), com filtro de temporada no próprio painel para o usuário reduzir o escopo.</li>
+<li>Colunas não utilizadas na análise (formações e técnicos) foram mantidas apenas na base bruta, não no modelo final.</li>
+</ul>
+<hr />
+<h3>4. DASHBOARD INTERATIVO</h3>
+<p>O painel possui <strong>quatro filtros combináveis</strong> (Temporada, Time, Estado e Mando de Campo), que se aplicam simultaneamente a todos os visuais. Além disso, os gráficos se filtram entre si (ex.: clicar na barra de um clube no ranking filtra a linha de gols, o donut e as barras Casa × Fora).</p>
+<p><strong>Indicadores (KPIs):</strong>
+- Partidas disputadas no recorte
+- Total de gols
+- Média de gols por partida
+- Aproveitamento (%)
+- % de vitórias</p>
+<p><strong>Visuais:</strong>
+1. <strong>Barras horizontais</strong> — aproveitamento (%) por time (Top 12).
+2. <strong>Linha</strong> — média de gols por temporada.
+3. <strong>Donut</strong> — distribuição de vitórias, empates e derrotas.
+4. <strong>Barras agrupadas</strong> — aproveitamento Casa × Fora por time (Top 8), evidenciando o gap de mando.</p>
+<hr />
+<h3>5. JUSTIFICATIVA VISUAL</h3>
+<ul>
+<li><strong>Barras horizontais:</strong> ideais para <strong>comparação</strong> de valores entre muitos clubes, pois os nomes ficam legíveis no eixo vertical. Usado para o ranking de aproveitamento.</li>
+<li><strong>Gráfico de linha:</strong> melhor escolha para <strong>tendência temporal</strong> (evolução da média de gols ao longo dos anos), evidenciando crescimento ou queda.</li>
+<li><strong>Donut:</strong> adequado para <strong>participação/proporção</strong> de poucas categorias (3 resultados), com leitura rápida da fatia de empates.</li>
+<li><strong>Barras agrupadas (Casa × Fora):</strong> comparam lado a lado dois contextos do mesmo clube, deixando explícito quem mais depende do mando.</li>
+<li><strong>Cartões KPI:</strong> entregam leitura executiva imediata dos números-chave.</li>
+<li><strong>Cores:</strong> paleta institucional verde/dourado (identidade esportiva), com vermelho apenas para indicadores negativos (derrota/gap desfavorável); fundo claro e fontes sem serifa para legibilidade.</li>
+</ul>
+<hr />
+<h3>6. ANÁLISE DE DIAGNÓSTICO E PLANO DE AÇÃO</h3>
+<h4>6.1 Diagnóstico (anomalia identificada com os dados reais)</h4>
+<p>Na temporada <strong>2024</strong>, o <strong>Fortaleza</strong> terminou em 4º lugar com 68 pontos, mas apresentou uma <strong>discrepância gritante entre casa e fora</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Contexto</th>
+<th>Jogos</th>
+<th>V</th>
+<th>E</th>
+<th>D</th>
+<th>Gols pró</th>
+<th>Gols contra</th>
+<th>Aproveitamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Casa</strong></td>
+<td>19</td>
+<td>14</td>
+<td>5</td>
+<td>0</td>
+<td>32</td>
+<td>8</td>
+<td><strong>82,5%</strong></td>
+</tr>
+<tr>
+<td><strong>Fora</strong></td>
+<td>19</td>
+<td>5</td>
+<td>6</td>
+<td>8</td>
+<td>21</td>
+<td>31</td>
+<td><strong>36,8%</strong></td>
+</tr>
+<tr>
+<td><strong>Gap</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>45,6 p.p.</strong></td>
+</tr>
+</tbody>
+</table>
+<p>O Fortaleza foi <strong>invicto em casa</strong> (14V, 5E, 0D) e sofreu 31 gols como visitante — mais do que o triplo dos 8 gols sofridos em casa. Esse desequilíbrio explica por que o clube, mesmo com campanha histórica, ficou 11 pontos atrás do campeão <strong>Botafogo (79 pontos)</strong>.</p>
+<p>Outro achado: a <strong>média de gols por partida caiu</strong> de 3,13 em 2005 para 2,18 em 2018, estabilizando-se em torno de <strong>2,44</strong> em 2024 — o campeonato tornou-se mais defensivo. A taxa de empates, porém, subiu de 22,1% (2005) para 29,1% (2020/2021), indicando maior equilíbrio técnico.</p>
+<h4>6.2 Prescrição (plano de ação)</h4>
+<ol>
+<li><strong>Ajuste tático fora de casa:</strong> adotar esquema mais conservador e reforçar a linha defensiva nas partidas como visitante, priorizando solidez e transições, já que o time sofreu 31 gols fora contra apenas 8 em casa.</li>
+<li><strong>Preparação logística:</strong> otimizar viagens e recuperação física em sequências de jogos fora, principal fator de perda de pontos.</li>
+<li><strong>Exploração comercial do fator casa:</strong> com 82,5% de aproveitamento e invencibilidade em casa, criar campanhas de ingressos e ativações de patrocinadores nos jogos como mandante, maximizando receita no principal ativo esportivo do clube.</li>
+<li><strong>Para a gestão do campeonato (CBF/clubes):</strong> monitorar a tendência de queda de gols e o aumento de empates para ajustar calendário, arbitragem e políticas de incentivo ao espetáculo.</li>
+</ol>
+<h4>6.3 Valor gerado para o negócio</h4>
+<p>O painel transforma dados brutos em <strong>inteligência acionável</strong>: permite que uma comissão técnica identifique rapidamente o ponto fraco da campanha (rendimento fora), que um patrocinador avalie consistência e exposição, e que a gestão do campeonato acompanhe tendências de espetáculo. Em vez de planilhas extensas, o gestor toma decisões em segundos, com filtros combinados e leitura visual clara — exatamente o ciclo <strong>dados → informação → decisão → ação</strong> estudado na disciplina.</p>
+<hr />
+<h3>REFERÊNCIAS</h3>
+<ul>
+<li>Base pública de partidas do Campeonato Brasileiro (GitHub — <code>campeonato-brasileiro-full.csv</code>).</li>
+<li>Microsoft Power BI — documentação oficial de Power Query e DAX.</li>
+<li>Material de aula da disciplina (pré-processamento e análise descritiva).</li>
+</ul>
+<div class="rodape">Desempenho dos Times &mdash; Brasileir&atilde;o S&eacute;rie A &middot; Painel de BI (2003&ndash;2024) &middot; Prof. Alan Carlos</div>
+</body></html>

@@ -1,0 +1,91 @@
+// ============================================================
+// POWER QUERY (M) - Brasileirão Série A -> Modelo Estrela
+// Cole em: Página Inicial > Obter Dados > Consulta em Branco > Editor Avançado
+// Depois renomeie a consulta para "fato_time"
+// ============================================================
+let
+    // 1. ORIGEM (CSV bruto baixado do GitHub, encoding Latin-1)
+    Caminho = "C:\Users\Gestor Estoque\BI_Brasileirao\dados\bruto.csv",
+    Fonte = Csv.Document(
+        File.Contents(Caminho),
+        [Delimiter = ",", Encoding = 1252, QuoteStyle = QuoteStyle.Csv]
+    ),
+    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+
+    // 2. LIMPEZA
+    SemDuplicatas = Table.Distinct(Cabecalho),
+    Tipos = Table.TransformColumnTypes(SemDuplicatas, {
+        {"ID", Int64.Type},
+        {"rodata", Int64.Type},
+        {"data", type date},
+        {"mandante", type text},
+        {"visitante", type text},
+        {"mandante_Placar", Int64.Type},
+        {"visitante_Placar", Int64.Type},
+        {"arena", type text},
+        {"mandante_Estado", type text},
+        {"visitante_Estado", type text}
+    }),
+    SemNulos = Table.SelectRows(Tipos, each
+        [mandante] <> null and [visitante] <> null and
+        [mandante_Placar] <> null and [visitante_Placar] <> null and
+        [data] <> null and Text.Trim([mandante]) <> "" and Text.Trim([visitante]) <> ""
+    ),
+
+    // 3. PADRONIZAÇÃO DE NOMES DOS TIMES
+    Padroniza = Table.TransformColumns(SemNulos, {
+        {"mandante", each Text.Trim(_)},
+        {"visitante", each Text.Trim(_)},
+        {"arena", each if _ = null or Text.Trim(_) = "" then "Não informado" else Text.Trim(_)}
+    }),
+
+    // 4. TRANSFORMAÇÃO: temporada e total de gols
+    AddTemporada = Table.AddColumn(Padroniza, "Temporada", each Date.Year([data]), Int64.Type),
+    AddTotalGols = Table.AddColumn(AddTemporada, "TotalGols", each [mandante_Placar] + [visitante_Placar], Int64.Type),
+
+    // 5. VISÃO "CASA" (um registro por time mandante)
+    Casa = Table.SelectColumns(AddTotalGols, {
+        "ID", "data", "rodata", "Temporada", "mandante", "visitante",
+        "mandante_Placar", "visitante_Placar", "TotalGols", "arena", "mandante_Estado"
+    }),
+    CasaRen = Table.RenameColumns(Casa, {
+        {"data", "Data"}, {"rodata", "Rodada"}, {"mandante", "Time"},
+        {"visitante", "Adversario"}, {"mandante_Placar", "GolsPro"},
+        {"visitante_Placar", "GolsContra"}, {"arena", "Arena"}, {"mandante_Estado", "Estado"}
+    }),
+    CasaMando = Table.AddColumn(CasaRen, "Mando", each "Casa", type text),
+
+    // 6. VISÃO "FORA" (um registro por time visitante)
+    Fora = Table.SelectColumns(AddTotalGols, {
+        "ID", "data", "rodata", "Temporada", "visitante", "mandante",
+        "visitante_Placar", "mandante_Placar", "TotalGols", "arena", "visitante_Estado"
+    }),
+    ForaRen = Table.RenameColumns(Fora, {
+        {"data", "Data"}, {"rodata", "Rodada"}, {"visitante", "Time"},
+        {"mandante", "Adversario"}, {"visitante_Placar", "GolsPro"},
+        {"mandante_Placar", "GolsContra"}, {"arena", "Arena"}, {"visitante_Estado", "Estado"}
+    }),
+    ForaMando = Table.AddColumn(ForaRen, "Mando", each "Fora", type text),
+
+    // 7. EMPILHA AS DUAS VISÕES (UNPIVOT -> 2 linhas por partida)
+    Empilhado = Table.Combine({CasaMando, ForaMando}),
+
+    // 8. RESULTADO NA PERSPECTIVA DO TIME + PONTOS
+    AddResultado = Table.AddColumn(Empilhado, "ResultadoEquipe", each
+        if [GolsPro] > [GolsContra] then "Vitória"
+        else if [GolsPro] < [GolsContra] then "Derrota"
+        else "Empate", type text),
+    AddPontos = Table.AddColumn(AddResultado, "Pontos", each
+        if [GolsPro] > [GolsContra] then 3
+        else if [GolsPro] = [GolsContra] then 1
+        else 0, Int64.Type),
+
+    // 9. ORDENA E FINALIZA
+    Ordenado = Table.Sort(AddPontos, {{"Data", Order.Ascending}, {"ID", Order.Ascending}}),
+    Final = Table.SelectColumns(Ordenado, {
+        "ID", "Data", "Rodada", "Temporada", "Time", "Adversario",
+        "Mando", "GolsPro", "GolsContra", "TotalGols",
+        "ResultadoEquipe", "Pontos", "Arena", "Estado"
+    })
+in
+    Final

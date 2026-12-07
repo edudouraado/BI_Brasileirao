@@ -1,0 +1,13 @@
+// ============================================================
+// POWER QUERY (M) - DIMENSÃO TIMES
+// Crie uma nova Consulta em Branco, cole no Editor Avançado
+// e renomeie para "dim_times"
+// ============================================================
+let
+    Fonte = fato_time,
+    Colunas = Table.SelectColumns(Fonte, {"Time", "Estado"}),
+    Distintos = Table.Distinct(Colunas),
+    SemNulos = Table.SelectRows(Distintos, each [Time] <> null),
+    Ordenado = Table.Sort(SemNulos, {{"Time", Order.Ascending}})
+in
+    Ordenado
